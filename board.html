@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>寄せ書きボード</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;700&display=swap" rel="stylesheet">
+    <!-- Local Data for file:// compatibility -->
+    <script src="data.js"></script>
+    <!-- PapaParse removed as we use local data now -->
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script> -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Override for flow layout on board */
+        .sticky-note {
+            position: relative !important;
+            /* Force relative for flex/float flow */
+        }
+
+        #board-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-content: flex-start;
+            gap: 10px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h2 style="margin-bottom: 20px; color: var(--color-brown);">AIらぼメンバーから<br>りこさんへのメッセージ</h2>
+        <a href="index.html" style="color: var(--color-brown-light); text-decoration: none; font-size: 0.9rem;">&lt;
+            トップに戻る</a>
+    </div>
+
+    <div id="board-container" class="board-container">
+        <!-- Sticky notes will be injected here via JS -->
+    </div>
+
+    <!-- Modal -->
+    <div class="modal-overlay" id="message-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">&times;</button>
+            <div class="modal-name" id="modal-name">Name</div>
+            <div class="modal-body" id="modal-body">
+                Message content goes here...
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

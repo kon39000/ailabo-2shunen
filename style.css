@@ -1,0 +1,349 @@
+:root {
+    --color-pink-light: #fce4ec;
+    --color-pink-dusty: #d8a7b1;
+    /* くすみピンク */
+    --color-pink-vibrant: #f48fb1;
+    --color-brown: #5d4037;
+    --color-brown-light: #8d6e63;
+    --color-offwhite: #fdfbf7;
+    --color-text-main: #4e342e;
+
+    --font-main: "M PLUS Rounded 1c", sans-serif;
+
+    --shadow-soft: 0 4px 6px rgba(0, 0, 0, 0.1);
+    --shadow-card: 0 8px 15px rgba(0, 0, 0, 0.1);
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-offwhite);
+    color: var(--color-text-main);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+/* Typography */
+h1,
+h2,
+h3 {
+    color: var(--color-brown);
+    font-weight: 700;
+}
+
+/* Layout Utilities */
+.container {
+    width: 90%;
+    max-width: 600px;
+    /* Mobile first, but constrained on desktop */
+    margin: 0 auto;
+    padding: 20px 0;
+    text-align: center;
+}
+
+/* Buttons */
+.btn {
+    display: inline-block;
+    padding: 15px 40px;
+    background-color: var(--color-pink-dusty);
+    color: white;
+    text-decoration: none;
+    border-radius: 50px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    box-shadow: var(--shadow-soft);
+    transition: all 0.3s ease;
+    border: none;
+    cursor: pointer;
+}
+
+.btn:hover {
+    background-color: var(--color-pink-vibrant);
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+/* Top Page Specifics */
+#login-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100vh;
+    background: var(--color-pink-light);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+}
+
+.login-box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: var(--shadow-card);
+    width: 85%;
+    max-width: 400px;
+    text-align: center;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px;
+    margin: 15px 0;
+    border: 2px solid var(--color-pink-dusty);
+    border-radius: 10px;
+    font-size: 1rem;
+    font-family: var(--font-main);
+    color: var(--color-brown);
+    outline: none;
+}
+
+.login-box input:focus {
+    border-color: var(--color-pink-vibrant);
+}
+
+#main-content {
+    display: none;
+    /* Hidden by default */
+    min-height: 100vh;
+    padding-bottom: 50px;
+    animation: fadeIn 1s ease;
+    background: linear-gradient(135deg, #fffcf5 0%, #ffe4e6 100%);
+}
+
+.hero-section {
+    padding: 40px 20px;
+}
+
+.hero-title {
+    font-size: 2rem;
+    margin-bottom: 10px;
+    color: var(--color-brown);
+}
+
+.hero-sub {
+    font-size: 1rem;
+    color: var(--color-brown-light);
+    margin-bottom: 30px;
+}
+
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%;
+    /* 16:9 Aspect Ratio */
+    height: 0;
+    overflow: hidden;
+    border-radius: 15px;
+    box-shadow: var(--shadow-card);
+    margin-bottom: 40px;
+    border: 5px solid white;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(93, 64, 55, 0.8);
+    /* Brown overlay */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-content {
+    background: #fffbef;
+    /* Slight yellow tint like paper */
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+    position: relative;
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    /* Handwritten feel */
+    background-image: linear-gradient(#e4e4e4 1px, transparent 1px);
+    background-size: 100% 2em;
+    line-height: 2em;
+}
+
+.modal-overlay.active .modal-content {
+    transform: scale(1);
+}
+
+.modal-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    font-size: 2rem;
+    color: var(--color-brown-light);
+    cursor: pointer;
+    background: none;
+    border: none;
+}
+
+.modal-name {
+    font-size: 1.2rem;
+    font-weight: bold;
+    color: var(--color-pink-dusty);
+    margin-bottom: 1em;
+    border-bottom: 2px dashed var(--color-pink-dusty);
+    display: inline-block;
+}
+
+.modal-body {
+    font-size: 1.1rem;
+    white-space: pre-wrap;
+    /* Preserve newlines */
+    text-align: left;
+}
+
+/* Board specific tweaks */
+.board-container {
+    padding: 20px;
+    padding-bottom: 100px;
+    /* Extra scroll space */
+    background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23d8a7b1' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    /* Flexbox layout for responsiveness */
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 15px;
+    /* Space between notes */
+}
+
+.sticky-note {
+    width: 140px;
+    height: 140px;
+    padding: 15px;
+    padding-bottom: 35px;
+    /* Space for button */
+    position: relative;
+    /* Needed for absolute button */
+    box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+    font-size: 0.85rem;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.2s, z-index 0s;
+    display: flex;
+    flex-direction: column;
+    color: var(--color-text-main);
+    background-color: #fff;
+    /* fallback */
+}
+
+.sticky-note:hover {
+    transform: scale(1.05) !important;
+    z-index: 100;
+    box-shadow: 5px 10px 15px rgba(0, 0, 0, 0.2);
+}
+
+.sticky-note .note-name {
+    font-weight: bold;
+    font-size: 0.8rem;
+    margin-bottom: 5px;
+    border-bottom: 1px dotted rgba(0, 0, 0, 0.2);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    flex-shrink: 0;
+}
+
+.sticky-note .note-text {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    /* 3-line clamp */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    word-break: break-all;
+}
+
+.read-more-btn {
+    position: absolute;
+    bottom: 8px;
+    right: 8px;
+    background: rgba(255, 255, 255, 0.6);
+    padding: 2px 8px;
+    border-radius: 12px;
+    font-size: 0.7rem;
+    color: var(--color-brown);
+    border: 1px solid var(--color-brown-light);
+    font-weight: bold;
+}
+
+/* Sticky Note Colors (Classes to be applied randomly) */
+.note-color-1 {
+    background-color: #ffcdd2;
+}
+
+/* Pink */
+.note-color-2 {
+    background-color: #fff9c4;
+}
+
+/* Yellow/Beige */
+.note-color-3 {
+    background-color: #d1c4e9;
+}
+
+/* Lavender (soft) */
+.note-color-4 {
+    background-color: #ffe0b2;
+}
+
+/* Orange/Peach */
+.note-color-5 {
+    background-color: #ede7f6;
+}
+
+/* Pale Purple */
+.note-color-6 {
+    background-color: #f0f4c3;
+}
+
+/* Lime Light */
