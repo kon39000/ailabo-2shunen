@@ -94,13 +94,17 @@ function renderBoard(data) {
 
         const textEl = document.createElement('div');
         textEl.className = 'note-text';
-        // Truncate text for preview
-        let previewText = msg['AIらぼ/りこさんへのメッセージ'];
-        const MAX_LEN = 30;
-        if (previewText.length > MAX_LEN) {
-            textEl.innerHTML = previewText.substring(0, MAX_LEN) + '... <span class="read-more">続きを読む</span>';
-        } else {
-            textEl.textContent = previewText;
+        textEl.textContent = msg['AIらぼ/りこさんへのメッセージ'];
+
+        note.appendChild(nameEl);
+        note.appendChild(textEl);
+
+        // Show "Read More" button if text is long enough to potentially be clamped
+        if (msg['AIらぼ/りこさんへのメッセージ'].length > 35) {
+            const btn = document.createElement('div');
+            btn.className = 'read-more-btn';
+            btn.textContent = '続き';
+            note.appendChild(btn);
         }
 
         note.appendChild(nameEl);
